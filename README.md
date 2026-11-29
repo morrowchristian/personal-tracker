@@ -9,7 +9,7 @@ Built with **React + Vite** on the frontend and **Django + Django REST Framework
 - **App:** https://personal-tracker-indol.vercel.app
 - **Backend:** https://personal-tracker-backend-8rnx.onrender.com
 
-Sign in with GitHub. The backend is on Render's free tier, so the first load after idle can take ~50s to wake up.
+Sign in with GitHub — or click **Try the demo**: it signs you in as a fresh demo user with 4 seed tasks, no account needed, and each demo user only sees their own tasks. The backend is on Render's free tier, so the first load after idle can take ~50s to wake up.
 
 ## Features
 
