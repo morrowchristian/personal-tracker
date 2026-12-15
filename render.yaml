@@ -1,4 +1,9 @@
-# Render Blueprint for personal-tracker (Django API + Postgres).
+# Render Blueprint for personal-tracker (Django API).
+# The database is Neon Postgres (free tier, no expiry) — DATABASE_URL is
+# set manually in the Render dashboard and marked sync:false below so a
+# Blueprint re-sync can never overwrite it. The legacy free Render
+# database (personal-tracker-db) was set to suspend 2026-12-25; it is no longer
+# used and can be deleted in the dashboard.
 #
 # Deploy order:
 #   1. Create this Blueprint in the Render dashboard (backend + database).
@@ -23,9 +28,9 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.0
       - key: DATABASE_URL
-        fromDatabase:
-          name: personal-tracker-db
-          property: connectionString
+        # Neon Postgres connection string, set manually in the Render
+        # dashboard. sync:false so Blueprint syncs never overwrite it.
+        sync: false
       - key: ALLOWED_HOSTS
         fromService:
           type: web
@@ -46,6 +51,3 @@ services:
         # TODO: set to the live frontend URL + /auth/github/callback
         # once Vercel deploys, e.g. https://personal-tracker.vercel.app/auth/github/callback
         sync: false
-databases:
-  - name: personal-tracker-db
-    plan: free
